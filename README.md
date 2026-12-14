@@ -1,6 +1,6 @@
 # nano-ops-cli
 
-[![CI](https://github.com)](https://github.com)
+[![CI](https://github.com/gologerke-lgtm/nano-ops-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/gologerke-lgtm/nano-ops-cli/actions/workflows/ci.yml)
 
 **Unified Zero-Dependency DevSecOps CLI** orchestrating static security scanning, network reconnaissance, HTTP load benchmarking, and live shielded telemetry in pure Node.js.
 
@@ -8,15 +8,15 @@
 
 `nano-ops-cli` integrates four focused, zero-dependency modules into one command-line interface:
 
-* **[nano-shield](https://github.com)** — Static security vulnerability and secret scanner
-* **[nano-recon](https://github.com)** — Port scanner, endpoint prober, and HTTP security header grader
-* **[nano-bench](https://github.com)** — Concurrent HTTP load generator and latency percentile (`p50`/`p95`/`p99`) analyzer
-* **[nano-pulse-monitor](https://github.com)** — Real-time shielded telemetry dashboard
+* **[nano-shield](https://github.com/gologerke-lgtm/nano-shield)** — Static security vulnerability and secret scanner
+* **[nano-recon](https://github.com/gologerke-lgtm/nano-recon)** — Port scanner, endpoint prober, and HTTP security header grader
+* **[nano-bench](https://github.com/gologerke-lgtm/nano-bench)** — Concurrent HTTP load generator and latency percentile (`p50`/`p95`/`p99`) analyzer
+* **[nano-pulse-monitor](https://github.com/gologerke-lgtm/nano-pulse-monitor)** — Real-time shielded telemetry dashboard
 
 ## Installation
 
 ~~~bash
-git clone https://github.com
+git clone https://github.com/gologerke-lgtm/nano-ops-cli.git
 cd nano-ops-cli
 npm link
 ~~~
