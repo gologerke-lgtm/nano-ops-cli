@@ -2,7 +2,10 @@
 import { createRequire } from 'node:module';
 import { runDoctor } from '../src/doctor.js';
 import { scanPath } from 'nano-shield';
-import { scanPorts, COMMON_PORTS, auditHttpHeaders, probeEndpoints, inspectTls, inspectDns } from 'nano-recon';
+import * as recon from 'nano-recon';
+const { scanPorts, COMMON_PORTS, auditHttpHeaders, probeEndpoints } = recon;
+const inspectTls = recon.inspectTls ?? (async () => null);
+const inspectDns = recon.inspectDns ?? (async () => null);
 import { runBenchmark } from 'nano-bench';
 
 const require = createRequire(import.meta.url);
