@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22.x, 24.x]
+
+    steps:
+      - name: Checkout nano-ops-cli
+        uses: actions/checkout@v4
+        with:
+          path: nano-ops-cli
+
+      - name: Checkout nano-shield
+        uses: actions/checkout@v4
+        with:
+          repository: gologerke-lgtm/nano-shield
+          path: nano-shield
+
+      - name: Checkout nano-recon
+        uses: actions/checkout@v4
+        with:
+          repository: gologerke-lgtm/nano-recon
+          path: nano-recon
+
+      - name: Checkout nano-bench
+        uses: actions/checkout@v4
+        with:
+          repository: gologerke-lgtm/nano-bench
+          path: nano-bench
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install local sibling dependencies
+        working-directory: nano-ops-cli
+        run: npm install --no-save ../nano-shield ../nano-recon ../nano-bench
+
+      - name: Run unit & integration tests
+        working-directory: nano-ops-cli
+        run: npm test
+
+      - name: Run CLI self-diagnostic
+        working-directory: nano-ops-cli
+        run: node bin/cli.js doctor --repo .
