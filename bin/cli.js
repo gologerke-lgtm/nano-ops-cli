@@ -8,6 +8,7 @@ const inspectTls = recon.inspectTls ?? (async () => null);
 const inspectDns = recon.inspectDns ?? (async () => null);
 import { runBenchmark } from 'nano-bench';
 import { auditPackage } from 'nano-audit';
+import { createChaosProxy } from 'nano-chaos';
 
 const require = createRequire(import.meta.url);
 async function main() {
@@ -34,6 +35,7 @@ Usage:
   nano-ops bench <url> [-n 100] [-c 10]       Concurrent HTTP load & p99 benchmark (nano-bench)
   nano-ops audit [path] [--json]       Supply-chain & package.json audit (nano-audit)
   nano-ops audit [path] [--json]       Supply-chain & package.json audit (nano-audit)
+  nano-ops chaos <target> [--port 4101] [--latency 100] [--error-rate 0.1]
   nano-ops pulse [--port 4100]                Start shielded live telemetry server (nano-pulse-monitor)
   nano-ops doctor [--repo .] [--url <url>]    All-in-one code + HTTP + latency health diagnostic
 `);
@@ -139,6 +141,24 @@ try {
       console.log('');
     }
     process.exit(report.passed ? 0 : 1);
+  }
+
+  if (cmd === 'chaos') {
+    const target = rest.find((a) => !a.startsWith('-')) || 'http://localhost:4100';
+    const portIdx = rest.indexOf('--port');
+    const latIdx = rest.indexOf('--latency');
+    const errIdx = rest.indexOf('--error-rate');
+    const dropIdx = rest.indexOf('--drop-rate');
+    const port = portIdx !== -1 ? Number(rest[portIdx + 1]) : 4101;
+    const latencyMs = latIdx !== -1 ? Number(rest[latIdx + 1]) : 100;
+    const errorRate = errIdx !== -1 ? Number(rest[errIdx + 1]) : 0.1;
+    const dropRate = dropIdx !== -1 ? Number(rest[dropIdx + 1]) : 0;
+
+    const proxy = createChaosProxy({ target, latencyMs, jitterMs: Math.floor(latencyMs * 0.5), errorRate, dropRate });
+    proxy.listen(port, () => {
+      console.log(`[nano-ops chaos] Proxy listening on http://localhost:${port} -> ${target} (latency=${latencyMs}ms, errorRate=${errorRate}, dropRate=${dropRate})`);
+    });
+    return;
   }
 
   if (cmd === 'doctor') {
