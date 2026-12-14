@@ -34,7 +34,6 @@ Usage:
   nano-ops recon <url|host> [--json]          Ports, TLS expiry, DNS & HTTP header audit (nano-recon)
   nano-ops bench <url> [-n 100] [-c 10]       Concurrent HTTP load & p99 benchmark (nano-bench)
   nano-ops audit [path] [--json]       Supply-chain & package.json audit (nano-audit)
-  nano-ops audit [path] [--json]       Supply-chain & package.json audit (nano-audit)
   nano-ops chaos <target> [--port 4101] [--latency 100] [--error-rate 0.1]
   nano-ops pulse [--port 4100]                Start shielded live telemetry server (nano-pulse-monitor)
   nano-ops doctor [--repo .] [--url <url>]    All-in-one code + HTTP + latency health diagnostic
