@@ -7,6 +7,7 @@ const { scanPorts, COMMON_PORTS, auditHttpHeaders, probeEndpoints } = recon;
 const inspectTls = recon.inspectTls ?? (async () => null);
 const inspectDns = recon.inspectDns ?? (async () => null);
 import { runBenchmark } from 'nano-bench';
+import { auditPackage } from 'nano-audit';
 
 const require = createRequire(import.meta.url);
 async function main() {
@@ -31,6 +32,7 @@ Usage:
   nano-ops scan [path] [--json]               Static security vulnerability scan (nano-shield)
   nano-ops recon <url|host> [--json]          Ports, TLS expiry, DNS & HTTP header audit (nano-recon)
   nano-ops bench <url> [-n 100] [-c 10]       Concurrent HTTP load & p99 benchmark (nano-bench)
+  nano-ops audit [path] [--json]       Supply-chain & package.json audit (nano-audit)
   nano-ops pulse [--port 4100]                Start shielded live telemetry server (nano-pulse-monitor)
   nano-ops doctor [--repo .] [--url <url>]    All-in-one code + HTTP + latency health diagnostic
 `);
@@ -106,6 +108,21 @@ try {
     const { createApp } = require('nano-pulse-monitor/src/app.js');
     createApp().listen(port, () => console.log(`📈 [nano-ops pulse] Shielded telemetry running on http://localhost:${port}`));
     return;
+  }
+
+  if (cmd === 'audit') {
+    const target = rest.find((a) => !a.startsWith('-')) || '.';
+    const report = await auditPackage(target);
+    if (jsonOutput) {
+      console.log(JSON.stringify(report, null, 2));
+    } else {
+      console.log(`\n[nano-ops audit] ${report.name}: ${report.passed ? 'PASS' : 'FAIL'} (Score: ${report.score}/100)`);
+      for (const f of report.findings) {
+        console.log(`  - [${f.severity.toUpperCase()}] ${f.rule}: ${f.message}`);
+      }
+      console.log('');
+    }
+    process.exit(report.passed ? 0 : 1);
   }
 
   if (cmd === 'doctor') {

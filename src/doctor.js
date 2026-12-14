@@ -1,3 +1,4 @@
+import { auditPackage } from 'nano-audit';
 import path from 'node:path';
 import { scanPath } from 'nano-shield';
 import { auditHttpHeaders, probeEndpoints } from 'nano-recon';
@@ -15,6 +16,7 @@ export async function runDoctor({
 } = {}) {
   const resolvedRepo = path.resolve(process.cwd(), repoPath);
   const codeAudit = await scanPath(resolvedRepo);
+  const packageAudit = await auditPackage(resolvedRepo);
 
   let httpAudit = null;
   let endpoints = null;
@@ -32,6 +34,8 @@ export async function runDoctor({
   const sensitiveLeaks = (endpoints || []).filter((e) => e.sensitiveLeak).length;
   const passed =
     codeAudit.totalFindings === 0 &&
+    packageAudit.passed &&
+    
     sensitiveLeaks === 0 &&
     (!httpAudit || httpAudit.score >= 70);
 
@@ -39,6 +43,7 @@ export async function runDoctor({
     passed,
     repoPath: resolvedRepo,
     codeAudit,
+    packageAudit,
     httpAudit,
     endpoints,
     benchmark

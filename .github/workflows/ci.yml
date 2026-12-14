@@ -37,6 +37,12 @@ jobs:
           repository: gologerke-lgtm/nano-bench
           path: nano-bench
 
+      - name: Checkout nano-audit
+        uses: actions/checkout@v4
+        with:
+          repository: gologerke-lgtm/nano-audit
+          path: nano-audit
+
       - name: Setup Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
@@ -44,7 +50,7 @@ jobs:
 
       - name: Install local sibling dependencies
         working-directory: nano-ops-cli
-        run: npm install --no-save ../nano-shield ../nano-recon ../nano-bench
+        run: npm install --no-save ../nano-shield ../nano-recon ../nano-bench ../nano-audit
 
       - name: Run unit & integration tests
         working-directory: nano-ops-cli

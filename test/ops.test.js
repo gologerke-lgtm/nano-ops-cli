@@ -7,8 +7,13 @@ import os from 'node:os';
 import { runDoctor } from '../src/doctor.js';
 
 describe('nano-ops-cli doctor', () => {
-  test('combines static scan, HTTP header audit, and benchmark into unified report', async () => {
+  test('combines static scan, package audit, HTTP header audit, and benchmark into unified report', async () => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'nano-ops-'));
+    await fs.writeFile(
+      path.join(tmpDir, 'package.json'),
+      JSON.stringify({ name: 'test-app', version: '1.0.0', license: 'MIT' }),
+      'utf8'
+    );
     await fs.writeFile(
       path.join(tmpDir, 'clean.js'),
       'export const ok = true;\n',
@@ -42,6 +47,8 @@ describe('nano-ops-cli doctor', () => {
 
       assert.ok(report, 'Expected a unified doctor report');
       assert.ok(report.codeAudit, 'Expected code audit section');
+      assert.ok(report.packageAudit, 'Expected package audit section');
+      assert.equal(report.packageAudit.score, 100);
       assert.ok(report.httpAudit, 'Expected HTTP audit section');
       assert.equal(typeof report.httpAudit.score, 'number');
       assert.ok(report.benchmark, 'Expected benchmark section');
