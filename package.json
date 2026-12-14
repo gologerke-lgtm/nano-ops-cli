@@ -1,0 +1,31 @@
+{
+  "name": "nano-ops-cli",
+  "version": "1.0.0",
+  "description": "Unified zero-dependency Node.js DevSecOps CLI combining static security auditing, network recon, HTTP load benchmarking, and live telemetry.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./doctor": "./src/doctor.js"
+  },
+  "bin": {
+    "nano-ops": "./bin/cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "devsecops",
+    "cli",
+    "security",
+    "recon",
+    "benchmark",
+    "telemetry",
+    "zero-dependency",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
