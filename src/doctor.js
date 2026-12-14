@@ -17,6 +17,7 @@ export async function runDoctor({
   const resolvedRepo = path.resolve(process.cwd(), repoPath);
   const codeAudit = await scanPath(resolvedRepo);
   const packageAudit = await auditPackage(resolvedRepo);
+  const packageAudit = await auditPackage(resolvedRepo);
 
   let httpAudit = null;
   let endpoints = null;
@@ -36,6 +37,8 @@ export async function runDoctor({
     codeAudit.totalFindings === 0 &&
     packageAudit.passed &&
     
+    packageAudit.passed &&
+    
     sensitiveLeaks === 0 &&
     (!httpAudit || httpAudit.score >= 70);
 
@@ -43,6 +46,7 @@ export async function runDoctor({
     passed,
     repoPath: resolvedRepo,
     codeAudit,
+    packageAudit,
     packageAudit,
     httpAudit,
     endpoints,
