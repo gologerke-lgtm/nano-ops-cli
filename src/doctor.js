@@ -1,13 +1,9 @@
-import { auditPackage } from 'nano-audit';
 import path from 'node:path';
 import { scanPath } from 'nano-shield';
 import { auditHttpHeaders, probeEndpoints } from 'nano-recon';
 import { runBenchmark } from 'nano-bench';
+import { auditPackage } from 'nano-audit';
 
-/**
- * Runs an end-to-end DevSecOps diagnostic combining static code scan,
- * live HTTP header/endpoint recon, and a burst latency benchmark.
- */
 export async function runDoctor({
   repoPath = '.',
   targetUrl = null,
@@ -16,7 +12,6 @@ export async function runDoctor({
 } = {}) {
   const resolvedRepo = path.resolve(process.cwd(), repoPath);
   const codeAudit = await scanPath(resolvedRepo);
-  const packageAudit = await auditPackage(resolvedRepo);
   const packageAudit = await auditPackage(resolvedRepo);
 
   let httpAudit = null;
@@ -36,9 +31,6 @@ export async function runDoctor({
   const passed =
     codeAudit.totalFindings === 0 &&
     packageAudit.passed &&
-    
-    packageAudit.passed &&
-    
     sensitiveLeaks === 0 &&
     (!httpAudit || httpAudit.score >= 70);
 
@@ -46,7 +38,6 @@ export async function runDoctor({
     passed,
     repoPath: resolvedRepo,
     codeAudit,
-    packageAudit,
     packageAudit,
     httpAudit,
     endpoints,
