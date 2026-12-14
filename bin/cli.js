@@ -9,6 +9,7 @@ const inspectDns = recon.inspectDns ?? (async () => null);
 import { runBenchmark } from 'nano-bench';
 
 const require = createRequire(import.meta.url);
+async function main() {
 const args = process.argv.slice(2);
 const cmd = args[0] || 'help';
 const rest = args.slice(1);
@@ -134,3 +135,6 @@ try {
   console.error(`nano-ops error: ${err.message}`);
   process.exit(1);
 }
+
+}
+main();
