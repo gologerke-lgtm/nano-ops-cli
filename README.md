@@ -1,19 +1,61 @@
 # nano-ops-cli
 
-Unified zero-dependency Node.js DevSecOps CLI combining static vulnerability auditing (`nano-shield`), network/TLS/DNS/HTTP reconnaissance (`nano-recon`), concurrent HTTP load benchmarking (`nano-bench`), and shielded live system telemetry (`nano-pulse-monitor`).
+[![CI](https://github.com)](https://github.com)
 
-## Commands
+**Unified Zero-Dependency DevSecOps CLI** orchestrating static security scanning, network reconnaissance, HTTP load benchmarking, and live shielded telemetry in pure Node.js.
+
+## Ecosystem Architecture
+
+`nano-ops-cli` integrates four focused, zero-dependency modules into one command-line interface:
+
+* **[nano-shield](https://github.com)** — Static security vulnerability and secret scanner
+* **[nano-recon](https://github.com)** — Port scanner, endpoint prober, and HTTP security header grader
+* **[nano-bench](https://github.com)** — Concurrent HTTP load generator and latency percentile (`p50`/`p95`/`p99`) analyzer
+* **[nano-pulse-monitor](https://github.com)** — Real-time shielded telemetry dashboard
+
+## Installation
 
 ~~~bash
-node ./bin/cli.js scan ./src
-node ./bin/cli.js recon https://github.com
-node ./bin/cli.js bench http://localhost:4100/health -n 100 -c 10
-node ./bin/cli.js pulse --port 4100
-node ./bin/cli.js doctor --repo . --url http://localhost:4100/health
+git clone https://github.com
+cd nano-ops-cli
+npm link
 ~~~
 
-## Test
+## CLI Usage
+
+~~~bash
+nano-ops <command> [options]
+~~~
+
+| Command | Description | Example |
+| :--- | :--- | :--- |
+| `nano-ops scan [path] [--json]` | Run static security vulnerability scan | `nano-ops scan .` |
+| `nano-ops recon <url\|host> [--json]` | Audit open ports, endpoints, and HTTP headers | `nano-ops recon http://localhost:4100` |
+| `nano-ops bench <url> [-n 100] [-c 10]` | Run concurrent HTTP load & latency benchmark | `nano-ops bench http://localhost:4100/health -n 200 -c 20` |
+| `nano-ops pulse [--port 4100]` | Start shielded live telemetry server | `nano-ops pulse --port 4100` |
+| `nano-ops doctor [--repo .] [--url <url>]` | All-in-one code, HTTP header, and latency diagnostic | `nano-ops doctor --repo . --url http://localhost:4100/health` |
+
+## Programmatic API
+
+~~~js
+import { runDoctor } from 'nano-ops-cli';
+
+const report = await runDoctor({
+  repoPath: '.',
+  targetUrl: 'http://localhost:4100/health',
+  benchRequests: 100,
+  benchConcurrency: 10
+});
+
+console.log(report.passed, report.codeAudit, report.httpAudit, report.benchmark);
+~~~
+
+## Testing
 
 ~~~bash
 npm test
 ~~~
+
+## License
+
+MIT
